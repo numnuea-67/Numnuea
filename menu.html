@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strisrinan Food Court - เมนูรายการอาหาร</title>
+    <style>
+        /* ตัวแปรสีเริ่มต้น (ธีม 1: ส้มอบอุ่น) */
+        :root {
+            --bg-color: #fff8f0;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --subtext-color: #555555;
+            --primary-color: #e76f51;
+            --secondary-color: #f4a261;
+            --accent-color: #2a9d8f;
+            --title-color: #264653;
+        }
+
+        /* ธีม 2: เขียวมัทฉะ */
+        body.theme-green {
+            --bg-color: #f3f7f2;
+            --card-bg: #ffffff;
+            --text-color: #2d3a3a;
+            --subtext-color: #52665a;
+            --primary-color: #2d6a4f;
+            --secondary-color: #52b788;
+            --accent-color: #d4a373;
+            --title-color: #1b4332;
+        }
+
+        /* ธีม 3: ฟ้าน้ำทะเล */
+        body.theme-blue {
+            --bg-color: #f0f6fc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --subtext-color: #475569;
+            --primary-color: #0284c7;
+            --secondary-color: #38bdf8;
+            --accent-color: #f59e0b;
+            --title-color: #0f172a;
+        }
+
+        /* ธีม 4: ดาร์กโหมด */
+        body.theme-dark {
+            --bg-color: #18181b;
+            --card-bg: #27272a;
+            --text-color: #f4f4f5;
+            --subtext-color: #a1a1aa;
+            --primary-color: #d97706;
+            --secondary-color: #f59e0b;
+            --accent-color: #10b981;
+            --title-color: #fbbf24;
+        }
+
+        body {
+            font-family: sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 25px;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .theme-switcher {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+        }
+        .theme-switcher span {
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        .theme-btn {
+            border: 2px solid transparent;
+            padding: 6px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: bold;
+            margin: 3px;
+        }
+        header {
+            text-align: center;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            transition: background-color 0.3s;
+        }
+        header h1, header h2 { margin: 5px 0; }
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        button.filter-btn {
+            background-color: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            margin: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button.filter-btn:hover { background-color: var(--primary-color); }
+        .random-btn { background-color: var(--accent-color) !important; }
+        #random-result {
+            text-align: center;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        .category-card {
+            background: var(--card-bg);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            border-left: 6px solid var(--primary-color);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: background-color 0.3s;
+        }
+        .category-card h3 { color: var(--primary-color); margin-top: 0; }
+        .food-img {
+            width: 100%;
+            max-width: 320px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            display: block;
+            margin-bottom: 15px;
+        }
+        ol li { margin-bottom: 12px; }
+        ol li b { color: var(--title-color); font-size: 16px; }
+        ol li p { margin: 4px 0 0 0; color: var(--subtext-color); }
+        .back-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- แถบเลือกทดลองโทนสี -->
+    <div class="theme-switcher">
+        <span>🎨 ทดลองเลือกสี:</span>
+        <button class="theme-btn" style="background:#e76f51; color:#fff;" onclick="setTheme('')">1. ส้มอบอุ่น</button>
+        <button class="theme-btn" style="background:#2d6a4f; color:#fff;" onclick="setTheme('theme-green')">2. เขียวมัทฉะ</button>
+        <button class="theme-btn" style="background:#0284c7; color:#fff;" onclick="setTheme('theme-blue')">3. ฟ้าน้ำทะเล</button>
+        <button class="theme-btn" style="background:#27272a; color:#fbbf24;" onclick="setTheme('theme-dark')">4. ดาร์กโหมด</button>
+    </div>
+
+    <header>
+        <h1>Strisrinan Food Court</h1>
+        <h2>เมนูรายการอาหาร</h2>
+    </header>
+
+    <!-- ปุ่มควบคุมด้วย JavaScript -->
+    <div class="controls">
+        <button class="filter-btn" onclick="filterCategory('all')">ทั้งหมด</button>
+        <button class="filter-btn" onclick="filterCategory('savory')">อาหารคาว</button>
+        <button class="filter-btn" onclick="filterCategory('sweet')">อาหารหวาน</button>
+        <button class="filter-btn" onclick="filterCategory('drink')">เครื่องดื่ม</button>
+        <button class="filter-btn" onclick="filterCategory('snack')">อาหารว่าง</button>
+        <button class="filter-btn random-btn" onclick="randomMenu()">🎲 สุ่มเมนูแนะนำ</button>
+    </div>
+    <p id="random-result"></p>
+
+    <!-- หมวดอาหารคาว -->
+    <div class="category-card" data-category="savory">
+        <h3>หมวดอาหารคาว</h3>
+        <img class="food-img" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRJOeDi3OA06F8Ebbtrq-XGeb2hBVsGw28S43cbkEJWxtu3jEJzAwiC-M0hCB-4xxNDPwfBVfyTWIDmFqM" alt="ข้าวกะเพราไก่ไข่ดาว">
+        <ol>
+            <li>
+                <b>ข้าวกะเพราไก่ไข่ดาว</b>
+                <p>เมนูยอดนิยมของคนไทย ผัดกะเพราไก่สับกับพริกและใบกะเพราหอม ๆ รสเผ็ดกำลังดี เสิร์ฟพร้อมไข่ดาวกรอบด้านนอก ไข่แดงนุ่ม รับประทานคู่กับข้าวสวยร้อน ๆ</p>
+            </li>
+            <li>
+                <b>ต้มยำกุ้งน้ำข้น</b>
+                <p>ซุปไทยรสจัดจ้าน หอมกลิ่นสมุนไพร เช่น ตะไคร้ ใบมะกรูด และข่า ใส่กุ้งสดตัวโต น้ำซุปเปรี้ยว เผ็ด มัน กลมกล่อม เหมาะทานคู่กับข้าวสวย</p>
+            </li>
+            <li>
+                <b>ผัดไทยกุ้งสด</b>
+                <p>เส้นจันท์ผัดกับซอสผัดไทยสูตรดั้งเดิม ใส่กุ้งสด เต้าหู้ ไข่ และถั่วงอก โรยหน้าด้วยถั่วลิสงคั่วและมะนาว ให้รสชาติหวาน เปรี้ยว เค็ม กลมกล่อม</p>
+            </li>
+        </ol>
+    </div>
+
+    <!-- หมวดอาหารหวาน -->
+    <div class="category-card" data-category="sweet">
+        <h3>หมวดอาหารหวาน</h3>
+        <img class="food-img" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTZe8JvgKBdROUCe6x4bmfk2kgih-w2AA0psfwikLgT6ddJg6R5B5pqzj32V2rXWVi_AcmGU-7qeY2rTM4" alt="ข้าวเหนียวมะม่วง">
+        <ol>
+            <li>
+                <b>ข้าวเหนียวมะม่วง</b>
+                <p>ของหวานไทยยอดนิยม ข้าวเหนียวมูนกะทิหอมมัน เสิร์ฟคู่กับมะม่วงสุกหวานฉ่ำ ราดด้วยน้ำกะทิข้นเล็กน้อย เพิ่มความอร่อยลงตัว</p>
+            </li>
+            <li>
+                <b>บัวลอยไข่หวาน</b>
+                <p>แป้งบัวลอยเนื้อนุ่มลอยในน้ำกะทิหอมหวาน ใส่ไข่หวานเพิ่มความมันและความอิ่ม เหมาะเป็นของหวานหลังมื้ออาหาร</p>
+            </li>
+            <li>
+                <b>เค้กช็อกโกแลต</b>
+                <p>เค้กเนื้อนุ่มรสช็อกโกแลตเข้มข้น ราดด้วยซอสช็อกโกแลตด้านบน เหมาะสำหรับคนรักของหวานและทานคู่กับเครื่องดื่มร้อนหรือเย็น</p>
+            </li>
+        </ol>
+    </div>
+
+    <!-- หมวดเครื่องดื่ม -->
+    <div class="category-card" data-category="drink">
+        <h3>หมวดเครื่องดื่ม</h3>
+        <img class="food-img" src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRLo2FgkmU918wQYYtiPgT0Ru7g5cOrwmwsBQCFW1HMDmJDuxXR15oFwwsUi4wi7NMJeQR5MnHCDruf9gc" alt="ชาไทยเย็น">
+        <ol>
+            <li>
+                <b>ชาไทยเย็น</b>
+                <p>ชาไทยเข้มข้นผสมกับนมสดและนมข้นหวาน ให้รสหวานมัน หอมกลิ่นชา ดื่มแล้วสดชื่น เหมาะกับทุกช่วงเวลา</p>
+            </li>
+            <li>
+                <b>น้ำส้มคั้นสด</b>
+                <p>น้ำส้มแท้ 100% คั้นสดใหม่ ไม่เติมน้ำตาล ให้รสเปรี้ยวหวานตามธรรมชาติ อุดมไปด้วยวิตามินซี ดีต่อสุขภาพ</p>
+            </li>
+            <li>
+                <b>กาแฟลาเต้</b>
+                <p>กาแฟเอสเปรสโซผสมนมสดร้อนหรือเย็น ให้รสนุ่มละมุน กลิ่นกาแฟหอม เหมาะสำหรับผู้ที่ชอบกาแฟรสไม่เข้มเกินไป</p>
+            </li>
+        </ol>
+    </div>
+
+    <!-- หมวดอื่น ๆ -->
+    <div class="category-card" data-category="snack">
+        <h3>หมวดอื่น ๆ (อาหารว่าง / ของทานเล่น)</h3>
+        <img class="food-img" src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcRh86udc6xA9d7hLHJ0pDleuRGpIzdxNgUTfkVaLQSFPL3aaPvfOH20X_e8ciKc9oiyZnNuLxKRrs6GKMc" alt="ปอเปี๊ยะทอด">
+        <ol>
+            <li>
+                <b>ปอเปี๊ยะทอด</b>
+                <p>แป้งปอเปี๊ยะห่อไส้ผักและวุ้นเส้น ทอดจนเหลืองกรอบ เสิร์ฟพร้อมน้ำจิ้มหวาน เหมาะเป็นอาหารว่างหรือของทานเล่น</p>
+            </li>
+            <li>
+                <b>เฟรนช์ฟรายส์</b>
+                <p>มันฝรั่งแท่งทอดกรอบนอกนุ่มใน โรยเกลือเล็กน้อย รับประทานคู่กับซอสมะเขือเทศหรือมายองเนส</p>
+            </li>
+            <li>
+                <b>ผลไม้รวมตามฤดูกาล</b>
+                <p>รวมผลไม้สด เช่น แตงโม สับปะรด แอปเปิล หรือองุ่น ให้รสหวานสดชื่น ช่วยตัดเลี่ยนและดีต่อสุขภาพ</p>
+            </li>
+        </ol>
+    </div>
+
+    <a class="back-link" href="test1.html">← กลับไปหน้าแบบฝึกหัด (test1.html)</a>
+
+    <script>
+        // ฟังก์ชันเปลี่ยนโทนสี
+        function setTheme(themeName) {
+            document.body.className = themeName;
+        }
+
+        // ฟังก์ชันกรองหมวดอาหาร
+        function filterCategory(category) {
+            const cards = document.querySelectorAll('.category-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // ฟังก์ชันสุ่มเมนูแนะนำ
+        function randomMenu() {
+            const items = document.querySelectorAll('ol li b');
+            const randomIndex = Math.floor(Math.random() * items.length);
+            const selectedFood = items[randomIndex].textContent;
+            document.getElementById('random-result').textContent = "✨ เมนูแนะนำวันนี้: " + selectedFood;
+        }
+    </script>
+
+</body>
+</html>
